@@ -1,0 +1,101 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/inter/wght.css';
+@import '@fontsource-variable/cormorant-garamond/wght.css';
+@import '@fontsource-variable/cormorant-garamond/wght-italic.css';
+:root {
+  --sans: 'Inter Variable', Arial, sans-serif;
+  --serif: 'Cormorant Garamond Variable', Georgia, serif;
+  --ink: #31292a;
+  --wine: #653446;
+  --muted: #6d6462;
+  --line: #e3dbd6;
+  color: var(--ink);
+  background: #fcfbf9;
+  font: 100%/1.5 var(--sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+* {
+  box-sizing: border-box;
+}
+html {
+  scroll-padding-top: 1.5rem;
+}
+body {
+  margin: 0;
+  min-width: 280px;
+}
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+button {
+  cursor: pointer;
+}
+a {
+  text-decoration: none;
+  color: inherit;
+}
+:focus-visible {
+  outline: 3px solid #9e556e;
+  outline-offset: 4px;
+}
+button,
+input,
+select {
+  font: inherit;
+}
+h1,
+h2,
+h3,
+p,
+figure {
+  margin: 0;
+}
+img {
+  display: block;
+  max-width: 100%;
+}
+::selection {
+  color: #fff;
+  background: #845568;
+}
+.button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.65rem;
+  min-height: 2.8rem;
+  padding: 0.7rem 1.25rem;
+  font-size: 0.875rem;
+  font-weight: 550;
+  border-radius: 100px;
+  border: 1px solid transparent;
+  transition:
+    background-color 0.18s,
+    color 0.18s;
+}
+.button-primary {
+  background: var(--wine);
+  color: white;
+}
+.button-primary:hover {
+  background: #492332;
+}
+.button-outline {
+  border-color: #cfc2bc;
+  color: var(--ink);
+  background: transparent;
+}
+.button-outline:hover {
+  background: #f1ebe7;
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
