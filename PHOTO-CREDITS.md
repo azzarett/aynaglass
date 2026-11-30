@@ -1,11 +1,10 @@
 # Image credits
 
-The catalogue photos illustrate how mirrors can look in an interior. They are licensed under the [Pexels License](https://www.pexels.com/license/).
+The four images were generated with OpenAI ImageGen. They illustrate architectural uses of mirror glass and the appearance of its finishes.
 
-| File | Photographer | Source |
-| --- | --- | --- |
-| `public/images/clear.webp` | Layanne Aguiar | [A large mirror in a room with a plant](https://www.pexels.com/photo/a-large-mirror-in-a-room-with-a-plant-27535928/) |
-| `public/images/graphite.webp` | A.V. Phina | [Interior of a Bedroom in a Mirror Reflection](https://www.pexels.com/photo/interior-of-a-bedroom-in-a-mirror-reflection-16077446/) |
-| `public/images/bronze.webp` | Roman Odintsov | [Round Mirrors on a Half Tiled Wall](https://www.pexels.com/photo/round-mirrors-on-a-half-tiled-wall-6493447/) |
-
-`public/images/hero.webp` is an illustration generated with OpenAI ImageGen. The scene depicts an arched mirror with a thin bronze edge against an ivory limewashed wall, reflecting a sunlit window. A terracotta vessel sits beside the mirror.
+| File | Prompt summary |
+| --- | --- |
+| `public/images/hero.webp` | Photoreal wide view of a cool graphite concrete gallery. Full-height frameless mirror sheets with fine vertical seams reflect angular ceiling beams and daylight. The left third is a low-contrast graphite wall. |
+| `public/images/clear.webp` | Clear silver mirror slab with a thin polished edge and a crisp diagonal window reflection against graphite-gray plaster and concrete. |
+| `public/images/graphite.webp` | Smoked graphite mirror slab with a gray window reflection in the same studio setup. |
+| `public/images/bronze.webp` | Muted bronze mirror slab with a tawny window reflection in the same studio setup. |

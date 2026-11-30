@@ -1,16 +1,13 @@
 @import 'tailwindcss';
 @import '@fontsource-variable/inter/wght.css';
-@import '@fontsource-variable/cormorant-garamond/wght.css';
-@import '@fontsource-variable/cormorant-garamond/wght-italic.css';
+
 :root {
   --sans: 'Inter Variable', Arial, sans-serif;
-  --serif: 'Cormorant Garamond Variable', Georgia, serif;
-  --ink: #31292a;
-  --wine: #653446;
-  --muted: #6d6462;
-  --line: #e3dbd6;
+  --ink: #181e20;
+  --muted: #546065;
+  --line: #d4d9d9;
   color: var(--ink);
-  background: #fcfbf9;
+  background: #f8f9f8;
   font: 100%/1.5 var(--sans);
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
@@ -19,7 +16,7 @@
   box-sizing: border-box;
 }
 html {
-  scroll-padding-top: 1.5rem;
+  scroll-padding-top: 1rem;
 }
 body {
   margin: 0;
@@ -37,7 +34,7 @@ a {
   color: inherit;
 }
 :focus-visible {
-  outline: 3px solid #9e556e;
+  outline: 3px solid #377ea5;
   outline-offset: 4px;
 }
 button,
@@ -49,7 +46,9 @@ h1,
 h2,
 h3,
 p,
-figure {
+figure,
+dl,
+dd {
   margin: 0;
 }
 img {
@@ -57,38 +56,36 @@ img {
   max-width: 100%;
 }
 ::selection {
-  color: #fff;
-  background: #845568;
+  color: white;
+  background: #425a66;
 }
 .button {
   display: inline-flex;
-  justify-content: center;
   align-items: center;
-  gap: 0.65rem;
+  justify-content: center;
   min-height: 2.8rem;
-  padding: 0.7rem 1.25rem;
-  font-size: 0.875rem;
-  font-weight: 550;
-  border-radius: 100px;
+  padding: 0.7rem 1.35rem;
   border: 1px solid transparent;
+  font-weight: 550;
+  font-size: 0.9rem;
   transition:
-    background-color 0.18s,
-    color 0.18s;
+    background-color 0.16s,
+    color 0.16s;
 }
 .button-primary {
-  background: var(--wine);
-  color: white;
+  background: white;
+  color: #152025;
 }
 .button-primary:hover {
-  background: #492332;
+  background: #dee7ea;
 }
 .button-outline {
-  border-color: #cfc2bc;
+  border-color: var(--line);
   color: var(--ink);
   background: transparent;
 }
 .button-outline:hover {
-  background: #f1ebe7;
+  background: #e3e8e9;
 }
 @media (prefers-reduced-motion: reduce) {
   *,

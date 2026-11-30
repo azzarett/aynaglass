@@ -1,79 +1,118 @@
-import { useState } from 'react'
-import { Armchair, Bath, Building2, Minus, Plus } from 'lucide-react'
+import { Armchair, Building2, PanelsTopLeft } from 'lucide-react'
 import styles from './home.module.css'
 
 const applications = [
   {
-    title: 'Мебель и гардеробные',
+    title: 'Мебель',
     icon: Armchair,
-    text: 'Зеркальные фасады шкафов-купе и гардеробных систем помогают визуально расширить пространство и добавить света.',
-    image: '/images/hero.webp',
-    alt: 'Большое зеркало в жилом интерьере',
+    text: 'Двери шкафов-купе, фасады и панели гардеробных систем. Зеркальная поверхность добавляет свет и визуально расширяет помещение.',
   },
   {
-    title: 'Жилые интерьеры и ванные',
-    icon: Bath,
-    text: 'Зеркала для ванных комнат, настенные панно и потолочные вставки работают с пропорциями помещения и отражают естественный и искусственный свет.',
-    image: '/images/clear.webp',
-    alt: 'Пример интерьерного зеркала',
+    title: 'Интерьеры',
+    icon: PanelsTopLeft,
+    text: 'Зеркала для ванных комнат, облицовка стен и потолков в жилых и офисных пространствах.',
   },
   {
-    title: 'Коммерческие пространства',
+    title: 'Архитектура',
     icon: Building2,
-    text: 'Листовой формат подходит для отделки офисов, гостиниц, ресторанов, торговых центров и фитнес-залов, в том числе по индивидуальным архитектурным проектам.',
-    image: '/images/graphite.webp',
-    alt: 'Деталь зеркального оформления в графитовой гамме',
+    text: 'Зеркальные плоскости в вестибюлях, ресторанах, гостиницах, торговых центрах и фитнес-залах.',
   },
 ]
 
 export function Applications() {
-  const [active, setActive] = useState<number | null>(0)
-  const displayed = applications[active ?? 0]
   return (
     <section
       className={styles.applications}
       id="applications"
       aria-labelledby="applications-title"
     >
-      <div className={styles.useImage}>
-        <img
-          src={displayed.image}
-          alt={displayed.alt}
-          loading="lazy"
-          width="900"
-          height="700"
-        />
-      </div>
-      <div className={styles.useCopy}>
-        <h2 id="applications-title">
-          Зеркала
-          <br />
-          <em>в пространстве</em>
-        </h2>
-        <p className={styles.intro}>
-          От мебельного фасада до зеркальной стены — один материал, разные
-          задачи.
-        </p>
-        <div className={styles.accordion}>
-          {applications.map(({ title, icon: Icon, text }, index) => (
-            <div key={title}>
-              <button
-                aria-expanded={active === index}
-                aria-controls={'application-' + index}
-                onClick={() => setActive(active === index ? null : index)}
-              >
-                <Icon size={19} strokeWidth={1.45} />
-                <span>{title}</span>
-                {active === index ? <Minus size={16} /> : <Plus size={16} />}
-              </button>
-              <p id={'application-' + index} hidden={active !== index}>
-                {text}
-              </p>
-            </div>
-          ))}
-        </div>
+      <h2 id="applications-title">Применение</h2>
+      <div className={styles.uses}>
+        {applications.map(({ title, text, icon: Icon }) => (
+          <article key={title}>
+            <Icon size={26} strokeWidth={1.3} aria-hidden="true" />
+            <h3>{title}</h3>
+            <p>{text}</p>
+          </article>
+        ))}
       </div>
     </section>
+  )
+}
+
+function LayerDrawing() {
+  return (
+    <svg
+      viewBox="0 0 470 235"
+      className={styles.layerDrawing}
+      role="img"
+      aria-label="Схема покрытия. Под стеклом расположены отражающий алюминиевый слой и два защитных слоя краски."
+    >
+      <defs>
+        <linearGradient
+          id="glass"
+          x2="1"
+          y2=".35"
+          gradientUnits="objectBoundingBox"
+        >
+          <stop stopColor="#e2eef1" />
+          <stop offset=".47" stopColor="#7c8b91" />
+          <stop offset=".6" stopColor="#c2cfd2" />
+          <stop offset="1" stopColor="#8c9899" />
+        </linearGradient>
+        <linearGradient id="metal">
+          <stop stopColor="#596369" />
+          <stop offset=".6" stopColor="#d0d8db" />
+          <stop offset="1" stopColor="#6c767b" />
+        </linearGradient>
+      </defs>
+      <g strokeLinejoin="round" strokeWidth="1">
+        <path
+          d="m26 150 174-44 119 41-174 48Z"
+          fill="#485157"
+          stroke="#7d8689"
+        />
+        <path
+          d="m26 136 174-44 119 41-174 48Z"
+          fill="#636c70"
+          stroke="#98a2a5"
+        />
+        <path
+          d="m26 112 174-44 119 41-174 48Z"
+          fill="url(#metal)"
+          stroke="#cad3d4"
+        />
+        <path
+          d="m26 81 174-44 119 41-174 48Z"
+          fill="url(#glass)"
+          stroke="#dce8e8"
+        />
+        <path
+          d="m26 81 119 45 174-48v5l-174 48L26 86Z"
+          fill="#879c9d"
+          stroke="#bbcaca"
+        />
+      </g>
+      <g fill="none" stroke="#a7b2b5" strokeWidth=".8">
+        <path d="m284 69 27-20h30" />
+        <path d="m299 115 22-9h20" />
+        <path d="m289 158 27 10h25" />
+      </g>
+      <g fill="#e1e6e6" fontSize="15">
+        <text x="350" y="54">
+          Стекло
+        </text>
+        <text x="350" y="111">
+          Алюминий
+        </text>
+        <text x="350" y="173">
+          Два слоя
+        </text>
+        <text x="350" y="193">
+          защиты
+        </text>
+      </g>
+    </svg>
   )
 }
 
@@ -84,33 +123,22 @@ export function Technology() {
       className={styles.technology}
       aria-labelledby="technology-title"
     >
-      <h2 id="technology-title">Технология AynaGlass</h2>
-      <div className={styles.techGrid}>
-        <article>
-          <span>Основа</span>
-          <h3>Флоат-стекло</h3>
-          <p>
-            Бесцветное листовое стекло толщиной 4 мм с ровной поверхностью
-            обеспечивает чёткое отражение.
-          </p>
-        </article>
-        <article>
-          <span>Отражение</span>
-          <h3>Слой алюминия</h3>
-          <p>
-            Вакуумное магнетронное напыление создаёт отражающий слой. Эта
-            технология делает зеркала доступнее серебряных аналогов.
-          </p>
-        </article>
-        <article>
-          <span>Защита</span>
-          <h3>Двойное покрытие</h3>
-          <p>
-            Два лакокрасочных слоя защищают алюминиевое покрытие и помогают
-            сохранить качество отражения при длительной эксплуатации.
-          </p>
-        </article>
+      <div>
+        <h2 id="technology-title">Технология производства</h2>
+        <p>
+          На бесцветное флоат-стекло вакуумным магнетронным напылением наносят
+          алюминий. Он образует отражающую поверхность, а два слоя защитной
+          краски предохраняют её от повреждений.
+        </p>
+        <p>
+          Такая конструкция обеспечивает чёткое отражение при более доступной
+          цене, чем у зеркал с серебряным покрытием.
+        </p>
       </div>
+      <figure>
+        <LayerDrawing />
+        <figcaption>Слои зеркального полотна</figcaption>
+      </figure>
     </section>
   )
 }

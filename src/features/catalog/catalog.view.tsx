@@ -1,91 +1,28 @@
-import { useState } from 'react'
-import { Image, Ruler, Plus } from 'lucide-react'
-import {
-  finishes,
-  MirrorDiagram,
-  mirrorSizes,
-  type FinishId,
-} from '@/features/selection'
+import { finishes } from './catalog-data'
+import { SizesView } from './sizes.view'
 import styles from './catalog.module.css'
 
-const previewText: Record<FinishId, string> = {
-  clear: 'Естественное отражение',
-  graphite: 'Холодный серый оттенок',
-  bronze: 'Тёплый бронзовый оттенок',
-}
-
-export function CatalogView({
-  openProduct,
-}: {
-  openProduct: (id: FinishId, trigger: HTMLElement) => void
-}) {
-  const [diagram, setDiagram] = useState(false)
+export function CatalogView() {
   return (
-    <section
-      id="catalog"
-      className={styles.catalog}
-      aria-labelledby="catalog-title"
-    >
-      <div className={styles.head}>
-        <div>
-          <h2 id="catalog-title">Каталог зеркал</h2>
-          <p>Выберите оттенок и формат листа для вашего проекта.</p>
+    <>
+      <section id="catalog" className={styles.catalog} aria-labelledby="catalog-title">
+        <h2 id="catalog-title" className={styles.title}>Каталог зеркал</h2>
+        <div className={styles.grid}>
+          {finishes.map((finish) => (
+            <article className={styles.card} key={finish.id}>
+              <img src={finish.image} alt={finish.imageDescription} loading="lazy" />
+              <div className={styles.cardBody}>
+                <h3>
+                  <span className={styles.swatch} data-finish={finish.id} aria-hidden="true" />
+                  {finish.name}
+                </h3>
+                <p>{finish.description}</p>
+              </div>
+            </article>
+          ))}
         </div>
-        <div className={styles.switcher} role="group" aria-label="Вид каталога">
-          <button
-            type="button"
-            aria-pressed={!diagram}
-            onClick={() => setDiagram(false)}
-          >
-            <Image size={16} />В интерьере
-          </button>
-          <button
-            type="button"
-            aria-pressed={diagram}
-            onClick={() => setDiagram(true)}
-          >
-            <Ruler size={16} />
-            Схема
-          </button>
-        </div>
-      </div>
-      <div className={styles.grid}>
-        {finishes.map((finish) => (
-          <button
-            type="button"
-            className={styles.card}
-            key={finish.id}
-            onClick={(e) => openProduct(finish.id, e.currentTarget)}
-            aria-label={'Выбрать зеркало — ' + finish.name}
-          >
-            <span className={styles.media}>
-              {diagram ? (
-                <MirrorDiagram finishId={finish.id} size={mirrorSizes[0]} />
-              ) : (
-                <img
-                  src={finish.image}
-                  alt={previewText[finish.id]}
-                  loading="lazy"
-                  width="780"
-                  height="560"
-                />
-              )}
-              <span className={styles.badge}>
-                <i className={styles[finish.id]} />4 мм
-              </span>
-            </span>
-            <span className={styles.cardFoot}>
-              <span>
-                <strong>{finish.name}</strong>
-                <small>{previewText[finish.id]}</small>
-              </span>
-              <span className={styles.open}>
-                <Plus size={19} />
-              </span>
-            </span>
-          </button>
-        ))}
-      </div>
-    </section>
+      </section>
+      <SizesView />
+    </>
   )
 }
